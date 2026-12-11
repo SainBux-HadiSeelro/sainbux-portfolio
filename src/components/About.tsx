@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   Briefcase,
@@ -184,6 +185,28 @@ export default function About() {
                 ))}
               </div>
             </div>
+
+            {/* Doodle Portrait: polaroid-style card */}
+            <motion.figure
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.3 }}
+              className="mx-auto lg:mx-0 w-full max-w-[340px] p-3 pb-4 rounded-2xl bg-white border border-[#DCEBFC] shadow-lg shadow-[#1553C7]/10 -rotate-1 hover:rotate-0 hover:border-[#1EA7FF] transition-all duration-300"
+            >
+              <div className="relative w-full aspect-[800/854] rounded-xl overflow-hidden bg-[#FAF7F0]">
+                <Image
+                  src="/portrait.webp"
+                  alt="Sain Bux, hand-drawn doodle portrait"
+                  fill
+                  sizes="(min-width: 1024px) 340px, 90vw"
+                  className="object-cover object-top"
+                />
+              </div>
+              <figcaption className="mt-3 text-center text-xs font-mono text-[#5B6B8C]">
+                <span className="text-[#1553C7]">//</span> the human behind the agents
+              </figcaption>
+            </motion.figure>
           </div>
 
           {/* Core Highlights Card */}
