@@ -34,6 +34,8 @@ export interface Project {
   isCollection?: boolean;
   subProjects?: SubProject[];
   isFlagship?: boolean;
+  /** Sample website built as a demo, not for a paying client */
+  isDemo?: boolean;
 }
 
 export const projectsData: Project[] = [
@@ -97,6 +99,7 @@ export const projectsData: Project[] = [
     featured: true,
     isFlagship: true,
     category: "agentic",
+    isDemo: true,
   },
   {
     id: "excel-ai-agent",
@@ -585,6 +588,7 @@ export const projectsData: Project[] = [
     imageLabel: "Live Ultra-Premium Fitness Hub & PulseAI",
     featured: true,
     category: "ai-integrated",
+    isDemo: true,
   },
   {
     id: "welltrack-ai",
@@ -672,13 +676,13 @@ export const projectsData: Project[] = [
   },
 
   // =========================================================================
-  // GROUP D: Client Demos & Web Platforms
+  // GROUP D: Demo Websites & Web Platforms
   // =========================================================================
   {
     id: "lumiere-hotel-reservation",
     title: "Lumière Palace Paris — Luxury Hotel & Suites Platform",
     subtitle: "Luxury Hotel Reservation Engine with 24/7 Gemini AI Concierge",
-    badge: "Client Demo",
+    badge: "Website",
     summary:
       "Luxury hotel reservation portal with an intuitive 4-step suite booking engine and a 24/7 Gemini AI concierge for guest itineraries.",
     description:
@@ -701,12 +705,13 @@ export const projectsData: Project[] = [
     imageLabel: "Live Luxury Hotel Reservation Experience",
     featured: true,
     category: "client-demo",
+    isDemo: true,
   },
   {
     id: "lumina-dental-clinic",
     title: "Lumina Dental Clinic — Modern Dentistry & 24/7 AI Concierge",
     subtitle: "Boutique Dental Clinic with Smile Simulator & 24/7 AI Triage",
-    badge: "Client Demo",
+    badge: "Website",
     summary:
       "High-tech dental platform featuring an interactive Before/After smile simulator and a 24/7 AI concierge for procedure triage.",
     description:
@@ -729,12 +734,13 @@ export const projectsData: Project[] = [
     imageLabel: "Live High-Tech Dental Experience",
     featured: true,
     category: "client-demo",
+    isDemo: true,
   },
   {
     id: "elite-studio-clinic",
     title: "Elite Studio Clinic — Luxury Aesthetic Dentistry & AI Concierge",
     subtitle: "Aesthetic Dentistry Platform with 24/7 AI Triage & Case Galleries",
-    badge: "Client Demo",
+    badge: "Website",
     summary:
       "Aesthetic dentistry portal featuring verified transformation galleries, transparent pricing, and a 24/7 AI concierge for VIP consultations.",
     description:
@@ -757,12 +763,13 @@ export const projectsData: Project[] = [
     imageLabel: "Live Luxury Aesthetic Dentistry Experience",
     featured: true,
     category: "client-demo",
+    isDemo: true,
   },
   {
     id: "beautylira-aesthetic-clinic",
     title: "BeautyLira — Luxury Aesthetic Clinic & 24/7 AI Concierge",
     subtitle: "British Aesthetic Medicine Website with 24/7 AI Consultation Assistant",
-    badge: "Client Demo",
+    badge: "Website",
     summary:
       "Luxury aesthetic clinic platform featuring side-by-side procedure comparison guides and a 24/7 AI concierge for consultation bookings.",
     description:
@@ -785,12 +792,13 @@ export const projectsData: Project[] = [
     imageLabel: "Live Luxury Aesthetic Clinic Experience",
     featured: true,
     category: "client-demo",
+    isDemo: true,
   },
   {
     id: "beauty-aura-spa",
     title: "BeautyAura — Luxury Aesthetic Retreat & Wellness Clinic",
     subtitle: "Quiet-Luxury Wellness Retreat with 24/7 AI Skincare Concierge",
-    badge: "Client Demo",
+    badge: "Website",
     summary:
       "Serene wellness retreat website with bespoke glassmorphic design and an embedded 24/7 AI concierge for private skincare guidance.",
     description:
@@ -813,12 +821,13 @@ export const projectsData: Project[] = [
     imageLabel: "Live Luxury Aesthetic Retreat Experience",
     featured: true,
     category: "client-demo",
+    isDemo: true,
   },
   {
     id: "aura-atelier-beauty-parlour",
     title: "Aura Atelier — Haute Coiffure, Beauty Rituals & AI Concierge",
     subtitle: "Haute Coiffure Sanctuary with Multi-Step Booking & Gemini AI Concierge",
-    badge: "Client Demo",
+    badge: "Website",
     summary:
       "Luxury salon and hair atelier portal featuring artist selection, multi-step booking, and a 24/7 Gemini AI beauty concierge.",
     description:
@@ -841,12 +850,13 @@ export const projectsData: Project[] = [
     imageLabel: "Live Luxury Atelier & AI Concierge Experience",
     featured: true,
     category: "client-demo",
+    isDemo: true,
   },
   {
     id: "lumina-beauty-parlour",
     title: "Lumina — Luxury Beauty Parlour & Aesthetic Sanctuary",
     subtitle: "Bilingual (English & Urdu) Luxury Beauty Parlour with 24/7 AI Concierge",
-    badge: "Client Demo",
+    badge: "Website",
     summary:
       "Luxury salon platform with champagne gold glassmorphism, pre-filled reservation links, and a bilingual (English & Urdu) 24/7 AI concierge.",
     description:
@@ -869,12 +879,13 @@ export const projectsData: Project[] = [
     imageLabel: "Live Luxury Beauty Parlour Experience",
     featured: true,
     category: "client-demo",
+    isDemo: true,
   },
   {
     id: "forge-fitness-gym",
     title: "Forge Fitness — Premium Athletic Facility & AI Gym Web App",
     subtitle: "Athletic Performance Facility with Membership Calculator & 24/7 AI Concierge",
-    badge: "Client Demo",
+    badge: "Website",
     summary:
       "High-performance gym website featuring an interactive monthly/annual membership savings calculator and a 24/7 AI concierge for trial bookings.",
     description:
@@ -897,6 +908,7 @@ export const projectsData: Project[] = [
     imageLabel: "Live Premium Gym Web Experience",
     featured: true,
     category: "client-demo",
+    isDemo: true,
   },
 
   // =========================================================================
@@ -1090,10 +1102,10 @@ export const categoriesInfo = {
       "Production-grade web applications powered by embedded conversational AI concierges and real-time telemetry.",
   },
   "client-demo": {
-    name: "Client Demos",
-    title: "Client Demos & Web Platforms",
+    name: "Demo Websites",
+    title: "Demo Websites & Web Platforms",
     subtitle: "Modern Business Websites with 24/7 AI Concierges",
-    badge: "Client Demos",
+    badge: "Demo Websites",
     description:
       "High-converting commercial websites featuring embedded 24/7 AI concierges and automated booking funnels.",
   },
@@ -1144,3 +1156,8 @@ export const getProjectsByCategory = (category: string): Project[] => {
   }
   return projectsData.filter((p) => p.category === (category as ProjectCategory));
 };
+
+// Free Streamlit Cloud apps go to sleep when idle and take a while to wake up
+export const isStreamlitApp = (url: string): boolean => url.includes(".streamlit.app");
+export const streamlitWakeNote =
+  "Hosted on Streamlit: the first load can take about 30 seconds while the app wakes up.";

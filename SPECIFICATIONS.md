@@ -150,7 +150,8 @@ d:\portfolio
 ├── public/                                # Static edge-served assets
 │   ├── sainbux_resume.pdf                 # Downloadable resume
 │   ├── portrait.webp                      # About section portrait
-│   ├── hero-animated.gif                  # Animated hero visual
+│   ├── hero.mp4 / hero.webm               # Animated hero visual (small video)
+│   ├── hero-poster.webp                   # First frame shown while the video loads
 │   ├── sainbux_visiting_card.jpg          # Visiting card shown in Contact
 │   └── projects/                          # High-resolution (1280x800) project preview assets
 │       ├── ai-folio.png                   # Aura AI-Folio Autonomous Platform preview

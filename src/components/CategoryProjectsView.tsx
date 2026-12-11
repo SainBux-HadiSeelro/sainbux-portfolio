@@ -49,7 +49,7 @@ import {
   Star,
 } from "lucide-react";
 import { GithubIcon } from "./Icons";
-import { Project } from "@/data/projects";
+import { Project, isStreamlitApp, streamlitWakeNote } from "@/data/projects";
 import { SectionPill, CircuitLineDecoration } from "./SignatureElements";
 
 const projectIcons: Record<string, React.ElementType> = {
@@ -284,6 +284,11 @@ export default function CategoryProjectsView({
                               <span>Flagship</span>
                             </span>
                           )}
+                          {project.isDemo && (
+                            <span className="pill-badge text-[10px] font-bold px-2 py-0.5 rounded-full text-slate-700 border border-slate-300 bg-slate-50 shadow-2xs flex-shrink-0">
+                              Demo
+                            </span>
+                          )}
                           {project.badge && (
                             <span className="pill-badge text-[10px] font-bold px-2.5 py-1 rounded-full text-[#1553C7] border-[#CFE6FF] bg-white/95 shadow-2xs backdrop-blur-xs">
                               {project.badge}
@@ -315,6 +320,11 @@ export default function CategoryProjectsView({
                             <span className="pill-badge text-[10px] font-bold px-2 py-0.5 rounded-full text-amber-800 border border-amber-300 bg-amber-50 shadow-2xs flex-shrink-0 inline-flex items-center gap-1">
                               <Star className="w-2.5 h-2.5 fill-amber-500 text-amber-500" />
                               <span>Flagship</span>
+                            </span>
+                          )}
+                          {project.isDemo && (
+                            <span className="pill-badge text-[10px] font-bold px-2 py-0.5 rounded-full text-slate-700 border border-slate-300 bg-slate-50 shadow-2xs flex-shrink-0">
+                              Demo
                             </span>
                           )}
                           {project.badge && (
@@ -481,6 +491,9 @@ export default function CategoryProjectsView({
                       <ArrowUpRight className="w-3.5 h-3.5 text-[#1EA7FF]" />
                     </a>
                   </div>
+                  {isStreamlitApp(project.liveUrl) && (
+                    <p className="w-full text-[10px] sm:text-[11px] font-sans text-[#5B6B8C]">{streamlitWakeNote}</p>
+                  )}
                 </div>
               </motion.article>
             );

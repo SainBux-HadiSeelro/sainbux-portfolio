@@ -46,7 +46,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { GithubIcon } from "./Icons";
-import { projectsData, Project, ProjectCategory } from "@/data/projects";
+import { projectsData, Project, ProjectCategory, isStreamlitApp, streamlitWakeNote } from "@/data/projects";
 import { SectionPill, CircuitLineDecoration } from "./SignatureElements";
 
 const projectIcons: Record<string, React.ElementType> = {
@@ -194,7 +194,7 @@ export default function Projects() {
     { id: "agentic", label: "Autonomous AI", count: agenticProjects.length },
     { id: "loop-engineering", label: "Loop Engineering", count: loopEngineeringProjects.length },
     { id: "ai-integrated", label: "AI Web Apps", count: aiIntegratedProjects.length },
-    { id: "client-demo", label: "Client Websites", count: clientDemoProjects.length },
+    { id: "client-demo", label: "Demo Websites", count: clientDemoProjects.length },
     { id: "data-utility", label: "Data & ML", count: dataUtilityProjects.length },
   ];
 
@@ -302,6 +302,11 @@ export default function Projects() {
                       <span>Flagship</span>
                     </span>
                   )}
+                  {project.isDemo && (
+                    <span className="pill-badge text-[10px] font-bold px-2 py-0.5 rounded-full text-slate-700 border border-slate-300 bg-slate-50 shadow-2xs flex-shrink-0">
+                      Demo
+                    </span>
+                  )}
                   {project.badge && (
                     <span className="pill-badge text-[10px] font-bold px-2.5 py-1 rounded-full text-[#1553C7] border-[#CFE6FF] bg-white/95 shadow-2xs backdrop-blur-xs flex-shrink-0">
                       {project.badge}
@@ -335,6 +340,11 @@ export default function Projects() {
                     <span className="pill-badge text-[10px] font-bold px-2 py-0.5 rounded-full text-amber-800 border border-amber-300 bg-amber-50 shadow-2xs flex-shrink-0 inline-flex items-center gap-1">
                       <Star className="w-2.5 h-2.5 fill-amber-500 text-amber-500" />
                       <span>Flagship</span>
+                    </span>
+                  )}
+                  {project.isDemo && (
+                    <span className="pill-badge text-[10px] font-bold px-2 py-0.5 rounded-full text-slate-700 border border-slate-300 bg-slate-50 shadow-2xs flex-shrink-0">
+                      Demo
                     </span>
                   )}
                   {project.badge && (
@@ -507,6 +517,9 @@ export default function Projects() {
               </a>
             )}
           </div>
+          {isStreamlitApp(project.liveUrl) && (
+            <p className="w-full text-[10px] sm:text-[11px] font-sans text-[#5B6B8C]">{streamlitWakeNote}</p>
+          )}
         </div>
       </motion.article>
     );
@@ -817,7 +830,7 @@ export default function Projects() {
             )}
 
             {/* ========================================================================= */}
-            {/* GROUP D: Client Demos & Commercial Web Platforms                          */}
+            {/* GROUP D: Demo Websites for Businesses                                      */}
             {/* ========================================================================= */}
             {(activeFilter === "all" || activeFilter === "client-demo") && (
               <div className="mb-16">
@@ -826,11 +839,11 @@ export default function Projects() {
                     <div className="flex items-center gap-2.5">
                       <span className="w-2.5 h-2.5 rounded-full bg-[#0B1F5C]" />
                       <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-[#0B1F5C] tracking-tight">
-                        Commercial Client Demos &amp; Business Websites
+                        Demo Websites for Businesses
                       </h3>
                     </div>
                     <p className="text-[#5B6B8C] text-xs sm:text-sm mt-1">
-                      Commercial web platforms featuring embedded 24/7 AI concierges and automated booking funnels.
+                      Sample business websites (demos) with built-in 24/7 AI concierges and booking flows.
                     </p>
                   </div>
                   <span className="font-mono text-xs font-semibold text-[#1553C7] bg-[#EAF4FF] px-3 py-1 rounded-full border border-[#CFE6FF] self-start sm:self-auto">

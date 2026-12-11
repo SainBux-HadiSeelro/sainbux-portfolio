@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight, Download } from "lucide-react";
 import { TaglineBlock, CircuitLineDecoration } from "./SignatureElements";
@@ -17,7 +16,7 @@ export default function Hero() {
       </div>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
-        {/* Main Hero Grid: Left Content, Right Animated GIF */}
+        {/* Main Hero Grid: Left Content, Right Animated Video */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-16 sm:mb-20">
           {/* Left Column: Name, Spaced Titles, Action Buttons */}
           <div className="lg:col-span-7 flex flex-col items-start w-full">
@@ -73,9 +72,9 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Animated AI Engineering GIF */}
+          {/* Right Column: Animated AI Engineering video */}
           <div className="lg:col-span-5 relative flex items-center justify-center w-full">
-            {/* Floating animated GIF container */}
+            {/* Floating animated video container */}
             <motion.div
               animate={{
                 y: [0, -8, 0],
@@ -88,14 +87,19 @@ export default function Hero() {
               whileHover={{ scale: 1.02 }}
               className="relative w-full max-w-[540px] aspect-[16/9] rounded-2xl overflow-hidden shadow-2xl shadow-[#1553C7]/15 border-2 border-[#CFE6FF] bg-slate-950 group transition-all"
             >
-              <Image
-                src="/hero-animated.gif"
-                alt="AI Robotics & Human Synergy Animated Loop"
-                fill
-                unoptimized
-                priority
-                className="object-cover object-center transform group-hover:scale-102 transition-transform duration-700"
-              />
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                poster="/hero-poster.webp"
+                aria-label="AI robotics and human synergy animated loop"
+                className="absolute inset-0 w-full h-full object-cover object-center transform group-hover:scale-102 transition-transform duration-700"
+              >
+                <source src="/hero.webm" type="video/webm" />
+                <source src="/hero.mp4" type="video/mp4" />
+              </video>
             </motion.div>
           </div>
         </div>
