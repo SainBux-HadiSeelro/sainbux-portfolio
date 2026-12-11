@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import {
@@ -13,10 +14,23 @@ import {
   Cpu,
   Workflow,
   Zap,
+  X,
 } from "lucide-react";
 import { SectionPill, CircuitLineDecoration } from "./SignatureElements";
 
 export default function About() {
+  const [portraitOpen, setPortraitOpen] = useState(false);
+
+  // Close the enlarged portrait with Escape
+  useEffect(() => {
+    if (!portraitOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPortraitOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [portraitOpen]);
+
   const tenets = [
     {
       icon: Workflow,
@@ -194,7 +208,12 @@ export default function About() {
               transition={{ duration: 0.3 }}
               className="mx-auto lg:mx-0 w-full max-w-[340px] p-3 pb-4 rounded-2xl bg-white border border-[#DCEBFC] shadow-lg shadow-[#1553C7]/10 -rotate-1 hover:rotate-0 hover:border-[#1EA7FF] transition-all duration-300"
             >
-              <div className="relative w-full aspect-[800/854] rounded-xl overflow-hidden bg-[#FAF7F0]">
+              <button
+                type="button"
+                onClick={() => setPortraitOpen(true)}
+                aria-label="Open portrait in full size"
+                className="relative block w-full aspect-[800/854] rounded-xl overflow-hidden bg-[#FAF7F0] cursor-zoom-in"
+              >
                 <Image
                   src="/portrait.webp"
                   alt="Sain Bux, hand-drawn doodle portrait"
@@ -202,7 +221,7 @@ export default function About() {
                   sizes="(min-width: 1024px) 340px, 90vw"
                   className="object-cover object-top"
                 />
-              </div>
+              </button>
               <figcaption className="mt-3 text-center text-xs font-mono text-[#5B6B8C]">
                 <span className="text-[#1553C7]">{"//"}</span> the human behind the agents
               </figcaption>
@@ -255,6 +274,33 @@ export default function About() {
           </div>
         </div>
       </div>
+      {/* Full-size portrait viewer */}
+      {portraitOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Portrait of Sain Bux"
+          onClick={() => setPortraitOpen(false)}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#06163D]/85 backdrop-blur-sm p-4 cursor-zoom-out"
+        >
+          <button
+            type="button"
+            onClick={() => setPortraitOpen(false)}
+            aria-label="Close portrait"
+            className="absolute top-4 right-4 p-2 rounded-full bg-white/10 border border-white/20 text-white hover:bg-white/20"
+          >
+            <X className="w-5 h-5" />
+          </button>
+          <Image
+            src="/portrait.webp"
+            alt="Sain Bux, hand-drawn doodle portrait"
+            width={800}
+            height={854}
+            sizes="(min-width: 800px) 800px, 95vw"
+            className="w-auto h-auto max-w-full max-h-[90vh] rounded-2xl shadow-2xl"
+          />
+        </div>
+      )}
     </section>
   );
 }
