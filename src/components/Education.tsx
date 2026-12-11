@@ -11,7 +11,6 @@ import {
   Terminal,
   Code2,
   Layers,
-  ArrowUpRight,
 } from "lucide-react";
 import { SectionPill, CircuitLineDecoration } from "./SignatureElements";
 

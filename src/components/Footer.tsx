@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./Icons";
 import { TaglineBlock, CircuitLineDecoration } from "./SignatureElements";
@@ -31,27 +32,27 @@ export default function Footer() {
 
           {/* Nav links */}
           <nav className="flex flex-wrap items-center justify-center gap-6 text-xs font-mono text-[#CFE6FF]">
-            <a href="/#services" className="hover:text-white transition-colors">
-              Services
-            </a>
-            <a href="/#experience" className="hover:text-white transition-colors">
-              Experience
-            </a>
-            <a href="/#skills" className="hover:text-white transition-colors">
-              Skills
-            </a>
-            <a href="/#education" className="hover:text-white transition-colors">
-              Education
-            </a>
-            <a href="/#about" className="hover:text-white transition-colors">
+            <Link href="/#about" className="hover:text-white transition-colors">
               About
-            </a>
-            <a href="/#contact" className="hover:text-white transition-colors">
+            </Link>
+            <Link href="/#services" className="hover:text-white transition-colors">
+              Services
+            </Link>
+            <Link href="/#experience" className="hover:text-white transition-colors">
+              Experience
+            </Link>
+            <Link href="/#skills" className="hover:text-white transition-colors">
+              Skills
+            </Link>
+            <Link href="/#education" className="hover:text-white transition-colors">
+              Education
+            </Link>
+            <Link href="/#contact" className="hover:text-white transition-colors">
               Contact
-            </a>
-            <a href="/projects" className="hover:text-white transition-colors">
+            </Link>
+            <Link href="/projects" className="hover:text-white transition-colors">
               Projects
-            </a>
+            </Link>
           </nav>
 
           {/* Socials & Top */}

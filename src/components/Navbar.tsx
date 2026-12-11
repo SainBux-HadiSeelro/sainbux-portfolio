@@ -27,14 +27,15 @@ const navLinks = [
 export default function Navbar() {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>("");
+  const [scrollSection, setActiveSection] = useState<string>("");
+  // On /projects (and its subpages) Projects is always the active link
+  const activeSection = pathname.startsWith("/projects") ? "projects" : scrollSection;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Scroll Spy to detect current section on home, or highlight active route
   useEffect(() => {
     // If on /projects page or its subpages, highlight Projects
     if (pathname.startsWith("/projects")) {
-      setActiveSection("projects");
       const handleProjectsScroll = () => {
         setIsScrolled(window.scrollY > 20);
       };
@@ -43,7 +44,7 @@ export default function Navbar() {
       return () => window.removeEventListener("scroll", handleProjectsScroll);
     }
 
-    const sectionIds = ["services", "experience", "skills", "education", "about", "contact"];
+    const sectionIds = ["about", "services", "experience", "skills", "education", "contact"];
 
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);

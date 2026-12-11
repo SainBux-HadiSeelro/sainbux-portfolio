@@ -5,12 +5,9 @@ import {
   Calendar,
   CheckCircle2,
   Briefcase,
-  Layers,
   Cpu,
   Sparkles,
-  ArrowUpRight,
   ShieldCheck,
-  Terminal,
 } from "lucide-react";
 import { SectionPill, CircuitLineDecoration } from "./SignatureElements";
 

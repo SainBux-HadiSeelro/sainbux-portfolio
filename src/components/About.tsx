@@ -204,7 +204,7 @@ export default function About() {
                 />
               </div>
               <figcaption className="mt-3 text-center text-xs font-mono text-[#5B6B8C]">
-                <span className="text-[#1553C7]">//</span> the human behind the agents
+                <span className="text-[#1553C7]">{"//"}</span> the human behind the agents
               </figcaption>
             </motion.figure>
           </div>

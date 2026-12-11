@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -111,8 +111,32 @@ const techOptions = [
   "Loop Engineering",
 ];
 
+const filterIds: FilterCategory[] = [
+  "all",
+  "flagship",
+  "agentic",
+  "loop-engineering",
+  "ai-integrated",
+  "client-demo",
+  "data-utility",
+];
+
+// Reads ?category=... from the URL (used by the "View Projects" links in Services).
+// The server snapshot is null so the static page renders the "all" view first.
+const subscribeToLocation = (callback: () => void) => {
+  window.addEventListener("popstate", callback);
+  return () => window.removeEventListener("popstate", callback);
+};
+const getUrlCategory = (): FilterCategory | null => {
+  const value = new URLSearchParams(window.location.search).get("category");
+  return filterIds.includes(value as FilterCategory) ? (value as FilterCategory) : null;
+};
+const getServerUrlCategory = (): FilterCategory | null => null;
+
 export default function Projects() {
-  const [activeFilter, setActiveFilter] = useState<FilterCategory>("all");
+  const urlCategory = useSyncExternalStore(subscribeToLocation, getUrlCategory, getServerUrlCategory);
+  const [chosenFilter, setActiveFilter] = useState<FilterCategory | null>(null);
+  const activeFilter: FilterCategory = chosenFilter ?? urlCategory ?? "all";
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [selectedTech, setSelectedTech] = useState<string>("All");
   const [expandedCollection, setExpandedCollection] = useState<string | null>(null);
