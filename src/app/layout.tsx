@@ -66,7 +66,6 @@ export const metadata: Metadata = {
     title: "Sain Bux | Agentic AI Engineer & Forward Deployed Engineer",
     description:
       "I build AI agents that plan, act, and correct themselves. Explore autonomous agent architectures and live projects.",
-    creator: "@sainbux",
   },
   robots: {
     index: true,

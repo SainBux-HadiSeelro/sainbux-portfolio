@@ -12,7 +12,7 @@
 
 **Building deterministic autonomous agents, self-healing loop engineering pipelines, and production machine learning platforms that solve high-stakes enterprise problems.**
 
-[🚀 **Explore Live Portfolio**](https://sainbux.vercel.app/) • [📑 System Specifications](SPECIFICATIONS.md) • [💼 Book a Technical Call](mailto:sainbuxseelro11@gmail.com) • [📄 Download Resume](https://sainbux.vercel.app/cv.pdf)
+[🚀 **Explore Live Portfolio**](https://sainbux.vercel.app/) • [📑 System Specifications](SPECIFICATIONS.md) • [💼 Book a Technical Call](mailto:sainbuxseelro11@gmail.com) • [📄 Download Resume](https://sainbux.vercel.app/sainbux_resume.pdf)
 
 </div>
 

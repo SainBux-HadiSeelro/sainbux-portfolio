@@ -148,8 +148,10 @@ d:\portfolio
 ├── tsconfig.json                          # Strict TypeScript compiler options
 ├── tsconfig.tsbuildinfo                   # TypeScript incremental build cache
 ├── public/                                # Static edge-served assets
-│   ├── cv.pdf                             # Downloadable Curriculum Vitae
-│   ├── hero-hands.png                     # Visual hero branding asset
+│   ├── sainbux_resume.pdf                 # Downloadable resume
+│   ├── portrait.webp                      # About section portrait
+│   ├── hero-animated.gif                  # Animated hero visual
+│   ├── sainbux_visiting_card.jpg          # Visiting card shown in Contact
 │   └── projects/                          # High-resolution (1280x800) project preview assets
 │       ├── ai-folio.png                   # Aura AI-Folio Autonomous Platform preview
 │       ├── agentic-bmi-health-assistant.png # VitalAI Health & BMI Platform preview
